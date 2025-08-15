@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Independence Day 🇮🇳</title>
+  <meta name="description" content="A festive Independence Day page with tricolour theme, waving flag, fireworks, balloons, confetti, and a countdown." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #ff9933;
+      --white: #ffffff;
+      --green: #138808;
+      --blue: #0a5cb5; /* Chakra */
+      --ink: #0f172a;
+      --bg-dark: #0b1020;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+      color: #0d1b2a; background: radial-gradient(circle at 20% 20%, #fff8f0, #f0fff6 60%, #ffffff 100%);
+      overflow-x: hidden;
+    }
+
+    /* Animated tri-colour ribbon background */
+    .ribbon-bg {
+      position: fixed; inset: -30vmax; z-index: -2; filter: blur(40px) saturate(1.1) opacity(.55);
+      background: conic-gradient(from 0deg, var(--saffron), var(--saffron) 30%, var(--white) 30%, var(--white) 60%, var(--green) 60%, var(--green) 100%);
+      animation: spin 24s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(1turn); } }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 20px; position: sticky; top: 0; background: rgba(255,255,255,.8); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .brand { font-weight: 800; letter-spacing: .5px; display:flex; align-items:center; gap:10px; }
+    .flag-dot { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--saffron)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--saffron); }
+
+    .controls { display:flex; gap:10px; flex-wrap:wrap; }
+    button {
+      appearance: none; border: 0; padding: 10px 14px; border-radius: 14px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(135deg, var(--saffron), #ffc27a); color: #27272a; box-shadow: 0 6px 18px rgba(255,153,51,.35);
+      transition: transform .1s ease, filter .2s ease, box-shadow .2s ease; border: 1px solid rgba(0,0,0,.06);
+    }
+    button:hover { transform: translateY(-2px); filter: saturate(1.1); box-shadow: 0 10px 24px rgba(255,153,51,.45); }
+    .btn-green { background: linear-gradient(135deg, #a7ffb5, var(--green)); color: #062a10; box-shadow: 0 6px 18px rgba(19,136,8,.35); }
+    .btn-blue { background: linear-gradient(135deg, #dff0ff, var(--blue)); color: #041a34; box-shadow: 0 6px 18px rgba(10,92,181,.35); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+    .hero {
+      display:grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+    .title {
+      font-size: clamp(28px, 5vw, 54px); line-height: 1.1; font-weight: 800; margin: 8px 0 6px;
+      background: linear-gradient(90deg, var(--saffron), #222, var(--green));
+      -webkit-background-clip: text; background-clip:text; color: transparent;
+    }
+    .subtitle { font-size: clamp(16px, 2.6vw, 22px); color: #334155; margin: 0 0 14px; }
+    .tagline { font-weight: 600; letter-spacing: .3px; color: #0f172a; }
+
+    .card {
+      background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,.06); border-radius: 20px; padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    /* Waving Flag */
+    .flag-wrap { position: relative; height: 260px; }
+    .flag { position:absolute; inset:0; }
+    .pole { position:absolute; left: -14px; top: -10px; width: 10px; height: 110%; background: linear-gradient(#8d8d8d, #c9c9c9); border-radius: 6px; box-shadow: inset 0 0 6px rgba(0,0,0,.2); }
+
+    svg#waveflag { width: 100%; height: 100%; }
+    #chakra { transform-origin: 50% 50%; animation: spin 18s linear infinite; }
+
+    /* Floating balloons */
+    .balloon { position: fixed; bottom: -120px; width: 28px; height: 36px; border-radius: 50% 50% 45% 45%; z-index: 5; opacity: .9; }
+    .balloon::after { content:''; position:absolute; left: 50%; transform: translateX(-50%); bottom: -18px; width: 2px; height: 22px; background: rgba(0,0,0,.25); }
+    @keyframes floatUp { to { transform: translateY(-120vh) translateX(var(--xShift, 0)); opacity: .2; } }
+
+    /* Countdown */
+    .countdown { display:flex; gap: 10px; flex-wrap: wrap; }
+    .timebox { flex:1 1 120px; min-width: 120px; text-align:center; padding: 14px 10px; border-radius: 16px; background: #ffffffcc; border: 1px solid rgba(0,0,0,.06); }
+    .timebox h3 { margin: 0; font-size: 32px; }
+    .timebox p { margin: 4px 0 0; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; color: #334155; }
+
+    /* Footer */
+    footer { text-align:center; padding: 20px 10px 40px; color: #475569; }
+    .footer-flag { display:inline-flex; border-radius: 999px; overflow:hidden; border: 1px solid rgba(0,0,0,.08); }
+    .footer-flag span { width: 22px; height: 14px; display:block; }
+
+    /* Fireworks canvas */
+    #fx { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
+
+    /* Typewriter effect */
+    .type { overflow: hidden; border-right: .12em solid var(--blue); white-space: nowrap; animation: type 4s steps(30, end) 1, blink .8s step-end infinite; width: 0; display:inline-block; }
+    @keyframes type { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Dark mode (manual toggle) */
+    .dark body, body.dark {
+      background: radial-gradient(circle at 30% 20%, #0a0f1e, var(--bg-dark)); color: #e6edf3;
+    }
+    body.dark header { background: rgba(12,18,40,.6); color: #e6edf3; }
+    body.dark .card { background: rgba(16,23,42,.65); }
+    body.dark .subtitle { color: #cbd5e1; }
+    body.dark .timebox { background: rgba(255,255,255,.05); }
+  </style>
+</head>
+<body>
+  <div class="ribbon-bg" aria-hidden="true"></div>
+  <canvas id="fx"></canvas>
+ <audio id="anthem" src="jana_gana_mana.mp3"></audio>
+  <header>
+    <div class="brand"><span class="flag-dot" aria-hidden="true"></span> Happy Independence Day 🇮🇳</div>
+    <div class="controls">
+      <button id="burstBtn" class="btn-blue" title="Fireworks (also click anywhere)">🎆 Fireworks</button>
+      <button id="confettiBtn" class>🎉 Confetti</button>
+      <button id="balloonBtn" class="btn-green">🎈 Balloons</button>
+      <button id="themeBtn">🌓 Toggle Theme</button>
+      <button id ="Song"> 🎵 Song </button>
+     </div>
+
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <p class="tagline">15 August • भारत का स्वतंत्रता दिवस</p>
+        <h1 class="title"><span class="type" id="typer">Jai Hind! Happy Independence Day</span> 🇮🇳</h1>
+        <p class="subtitle">Celebrate the spirit of freedom with a tricolour theme, waving flag, fireworks and floating balloons. Share this page with friends and family!</p>
+
+        <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to Independence Day"></div>
+        
+      </div>
+      <div class="card flag-wrap" aria-label="Indian National Flag illustration">
+        <div class="pole" aria-hidden="true"></div>
+        <svg id="waveflag" viewBox="0 0 600 360" class="flag" role="img" aria-labelledby="title desc">
+          <title id="title">Flag of India (stylised)</title>
+          <desc id="desc">Three horizontal bands of saffron, white with Ashoka Chakra, and green waving in the wind.</desc>
+          <!-- Wave path definition -->
+          <defs>
+            <path id="wave" d="M0,60 C75,20 150,100 225,60 C300,20 375,100 450,60 C525,20 600,100 675,60 L675,120 L0,120 Z"></path>
+            <clipPath id="clip">
+              <use href="#wave"/>
+            </clipPath>
+          </defs>
+
+          <!-- Saffron band -->
+          <g transform="translate(-75,0)">
+            <g clip-path="url(#clip)" transform="translate(0,-10)">
+              <rect x="0" y="0" width="675" height="120" fill="var(--saffron)"></rect>
+              <animateTransform attributeName="transform" type="translate" from="0,-10" to="-150,-10" dur="6s" repeatCount="indefinite" />
+            </g>
+          </g>
+          <!-- White band with Chakra -->
+          <g transform="translate(-75,120)">
+            <g clip-path="url(#clip)" transform="translate(0,-10)">
+              <rect x="0" y="0" width="675" height="120" fill="var(--white)"></rect>
+              <g id="chakra" transform="translate(300,60)">
+                <circle r="38" fill="none" stroke="var(--blue)" stroke-width="4" />
+                <!-- 24 spokes -->
+                <g stroke="var(--blue)" stroke-width="2">
+                  <!-- spokes generated via rotation -->
+                  <line y1="0" y2="-36" transform="rotate(0)"></line>
+                  <line y1="0" y2="-36" transform="rotate(15)"></line>
+                  <line y1="0" y2="-36" transform="rotate(30)"></line>
+                  <line y1="0" y2="-36" transform="rotate(45)"></line>
+                  <line y1="0" y2="-36" transform="rotate(60)"></line>
+                  <line y1="0" y2="-36" transform="rotate(75)"></line>
+                  <line y1="0" y2="-36" transform="rotate(90)"></line>
+                  <line y1="0" y2="-36" transform="rotate(105)"></line>
+                  <line y1="0" y2="-36" transform="rotate(120)"></line>
+                  <line y1="0" y2="-36" transform="rotate(135)"></line>
+                  <line y1="0" y2="-36" transform="rotate(150)"></line>
+                  <line y1="0" y2="-36" transform="rotate(165)"></line>
+                  <line y1="0" y2="-36" transform="rotate(180)"></line>
+                  <line y1="0" y2="-36" transform="rotate(195)"></line>
+                  <line y1="0" y2="-36" transform="rotate(210)"></line>
+                  <line y1="0" y2="-36" transform="rotate(225)"></line>
+                  <line y1="0" y2="-36" transform="rotate(240)"></line>
+                  <line y1="0" y2="-36" transform="rotate(255)"></line>
+                  <line y1="0" y2="-36" transform="rotate(270)"></line>
+                  <line y1="0" y2="-36" transform="rotate(285)"></line>
+                  <line y1="0" y2="-36" transform="rotate(300)"></line>
+                  <line y1="0" y2="-36" transform="rotate(315)"></line>
+                  <line y1="0" y2="-36" transform="rotate(330)"></line>
+                  <line y1="0" y2="-36" transform="rotate(345)"></line>
+                </g>
+              </g>
+              <animateTransform attributeName="transform" type="translate" from="0,-10" to="-150,-10" dur="6s" repeatCount="indefinite" />
+            </g>
+          </g>
+          <!-- Green band -->
+          <g transform="translate(-75,240)">
+            <g clip-path="url(#clip)" transform="translate(0,-10)">
+              <rect x="0" y="0" width="675" height="120" fill="var(--green)"></rect>
+              <animateTransform attributeName="transform" type="translate" from="0,-10" to="-150,-10" dur="6s" repeatCount="indefinite" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="howto">
+      <h2 id="howto" style="margin:6px 0 12px">How to use</h2>
+      <ol>
+        <li>Click anywhere or press <strong>Fireworks</strong> for a colourful burst.</li>
+        <li>Launch <strong>Balloons</strong> to float across the screen.</li>
+        <li>Tap <strong>Confetti</strong> for a shower of celebration.</li>
+        <li>Use <strong>Toggle Theme</strong> for light/dark mode.</li>
+        <li> Use <strong> Song button </strong> for playing the song . </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-flag" aria-hidden="true">
+      <span style="background:var(--saffron)"></span><span style="background:var(--white)"></span><span style="background:var(--green)"></span>
+    </div>
+    <div style="margin-top:8px">Made with ❤️ for India • Jai Hind! By Swastik </div>
+  </footer>
+
+  <script>
+    // ---- Theme toggle ----
+    const themeBtn = document.getElementById('themeBtn');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && prefersDark)) {
+      document.body.classList.add('dark');
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ---- Typewriter restart on visibility ----
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        const t = document.getElementById('typer');
+        t.style.width = '0';
+        t.getAnimations().forEach(a => a.cancel());
+        void t.offsetWidth; // reflow to restart animation
+        t.style.animation = 'type 4s steps(30, end) 1, blink .8s step-end infinite';
+      }
+    });
+
+    // ---- Fireworks on canvas ----
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    let w, h; function resize(){ w = canvas.width = innerWidth * devicePixelRatio; h = canvas.height = innerHeight * devicePixelRatio; }
+    addEventListener('resize', resize); resize();
+
+    const particles = [];
+    function rnd(n=1){ return Math.random() * n; }
+    function hsla(h, s, l, a){ return `hsla(${h},${s}%,${l}%,${a})`; }
+
+    function burst(x, y, count=120) {
+      const baseHue = Math.floor(rnd(360));
+      for (let i=0;i<count;i++){
+        const angle = rnd(Math.PI*2); const speed = rnd(6) + 2;
+        particles.push({ x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, life: 1, hue: baseHue + rnd(40)-20 });
+      }
+    }
+
+    function confetti() {
+      const N = 180; const y = h * .25 + rnd(h*.5);
+      for (let i=0;i<N;i++) {
+        const x = rnd(w); const hue = (i/N)*360;
+        particles.push({ x, y, vx: (rnd(2)-1)*2, vy: -rnd(1)-1, life: 1, hue, confetti:true });
+      }
+    }
+
+    function step(){
+      ctx.clearRect(0,0,w,h);
+      for (let i=particles.length-1;i>=0;i--) {
+        const p = particles[i];
+        // physics
+        p.vy += p.confetti ? 0.01 : 0.04; // gravity
+        p.x += p.vx; p.y += p.vy; p.life -= 0.012;
+        // draw
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = hsla(p.hue, 90, 60, Math.max(p.life, 0));
+        if (p.confetti) {
+          ctx.fillRect(p.x, p.y, 4*devicePixelRatio, 6*devicePixelRatio);
+        } else {
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.5*devicePixelRatio, 0, Math.PI*2); ctx.fill();
+        }
+        if (p.life <= 0) particles.splice(i,1);
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+
+    addEventListener('pointerdown', e => burst(e.clientX * devicePixelRatio, e.clientY * devicePixelRatio));
+    document.getElementById('burstBtn').addEventListener('click', () => burst(rnd(w), rnd(h*.6)+h*.2));
+    document.getElementById('confettiBtn').addEventListener('click', confetti);
+
+    // ---- Balloons ----
+    const balloonColors = [ 'var(--saffron)', 'var(--white)', 'var(--green)', '#ffd27f', '#9ef7ae' ];
+    function addBalloon(){
+      const b = document.createElement('div'); b.className = 'balloon';
+      const size = 24 + Math.random()*24;
+      b.style.width = size+'px'; b.style.height = (size*1.3)+'px';
+      b.style.left = Math.random()*100 + 'vw';
+      b.style.background = balloonColors[Math.floor(Math.random()*balloonColors.length)];
+      b.style.boxShadow = '0 8px 18px rgba(0,0,0,.12)';
+      b.style.animation = `floatUp ${12 + Math.random()*10}s linear forwards`;
+      b.style.setProperty('--xShift', (Math.random()*.3 - .15) * innerWidth + 'px');
+      document.body.appendChild(b);
+      setTimeout(()=> b.remove(), 24000);
+    }
+    let balloonTimer = null;
+    document.getElementById('balloonBtn').addEventListener('click', () => {
+      if (balloonTimer) { clearInterval(balloonTimer); balloonTimer = null; return; }
+      // Launch a bunch initially
+      for (let i=0;i<12;i++) addBalloon();
+      balloonTimer = setInterval(addBalloon, 800);
+    });
+
+    // ---- Countdown to next 15 August ----
+    function nextIndependenceDay(now=new Date()){
+      const y = now.getFullYear();
+      const targetThisYear = new Date(y, 7, 15, 0, 0, 0); // months 0-indexed; 7=August
+      return now <= targetThisYear ? targetThisYear : new Date(y+1, 7, 15, 0, 0, 0);
+    }
+
+    const countdownEl = document.getElementById('countdown');
+    function renderCountdown(){
+      const now = new Date(); const target = nextIndependenceDay(now);
+      const ms = target - now;
+      if (ms <= 0) { countdownEl.innerHTML = `<div class="timebox" style="flex-basis:100%"><h3>Jai Hind! 🇮🇳</h3><p>It's Independence Day today — celebrate!</p></div>`; return; }
+      const s = Math.floor(ms/1000), m = Math.floor(s/60), h = Math.floor(m/60), d = Math.floor(h/24);
+      const dd = d, hh = h%24, mm = m%60, ss = s%60;
+      countdownEl.innerHTML = `
+        <div class="timebox"><h3>${String(dd).padStart(2,'0')}</h3><p>Days</p></div>
+        <div class="timebox"><h3>${String(hh).padStart(2,'0')}</h3><p>Hours</p></div>
+        <div class="timebox"><h3>${String(mm).padStart(2,'0')}</h3><p>Minutes</p></div>
+        <div class="timebox"><h3>${String(ss).padStart(2,'0')}</h3><p>Seconds</p></div>`;
+    }
+    setInterval(renderCountdown, 1000); renderCountdown();
+// ---- Song play/pause ----
+const songBtn = document.getElementById('Song');
+const anthem = document.getElementById('anthem');
+
+let isPlaying = false;
+let firstPlayTriggered = false;
+
+// Manual button control
+songBtn.addEventListener('click', () => {
+  toggleSong();
+});
+
+// Autoplay on first click anywhere
+document.addEventListener('click', () => {
+  if (!firstPlayTriggered) {
+    anthem.play().catch(err => console.log("Autoplay blocked:", err));
+    songBtn.textContent = "⏸ Pause Song";
+    isPlaying = true;
+    firstPlayTriggered = true;
+  }
+}, { once: true });
+
+// Toggle function
+function toggleSong() {
+  if (!isPlaying) {
+    anthem.play();
+    songBtn.textContent = "⏸ Pause Song";
+  } else {
+    anthem.pause();
+    songBtn.textContent = "🎵 Song";
+  }
+  isPlaying = !isPlaying;
+}
+
+// Reset when song ends
+anthem.addEventListener('ended', () => {
+  songBtn.textContent = "🎵 Song";
+  isPlaying = false;
+});
+
+
+  </script>
+</body>
+</html>
